@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "smartassistant"
+version = "0.1.0"
+description = "A local-first assistant with a swappable brain (local Ollama model or the Claude API)."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "anthropic>=0.40",
+    "ollama>=0.4",
+    "pyyaml>=6.0",
+    "python-dotenv>=1.0",
+    "rich>=13.7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+smartassistant = "smartassistant.cli:main"
+smartassistant-history = "smartassistant.history_cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/smartassistant"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

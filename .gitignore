@@ -1,0 +1,16 @@
+# secrets & local settings
+.env
+config.yaml
+
+# data the assistant writes
+data/
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+.venv/
+venv/

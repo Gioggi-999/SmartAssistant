@@ -1,0 +1,31 @@
+# Copy this file to `config.yaml` and edit it. `config.yaml` is git-ignored, so
+# your personal settings stay on your machine. Anything you leave out falls back
+# to the default shown here.
+
+brain:
+  # Which "brain" answers you:
+  #   ollama  -> a model running locally on this machine. Free, private, offline.
+  #   claude  -> the Anthropic API. Smarter, costs a few dollars a month, and
+  #              needs ANTHROPIC_API_KEY set in your .env file.
+  provider: ollama
+
+  temperature: 0.4        # 0 = predictable, 1 = more creative (Ollama only)
+  history_turns: 6        # how many past exchanges to remember within a session
+
+  ollama:
+    model: llama3.2:3b              # run `ollama pull llama3.2:3b` once first
+    host: http://localhost:11434
+    num_ctx: 4096                   # context window; lower = faster, less RAM
+    num_predict: 400                # longest reply, in tokens
+    think: false                    # true = let "thinking" models reason first
+
+  claude:
+    model: claude-sonnet-5          # claude-haiku-4-5 = cheaper, claude-opus-5 = best
+    max_tokens: 1000
+
+persona:
+  name: Jarvis
+  user_name: ""          # how it addresses you, e.g. "Gioele". Empty -> "sir".
+
+database:
+  path: data/conversations.db
